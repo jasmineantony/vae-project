@@ -1,0 +1,36 @@
+Project Title: Anomaly Detection using Variational Autoencoder (VAE)
+
+Project Description:
+This project implements an unsupervised anomaly detection system using a Variational Autoencoder (VAE) in PyTorch. The main goal is to identify data points that deviate from the normal pattern in a 2D dataset.
+
+Dataset:
+	•	The dataset is a combination of two distributions:
+	1.	make_moons dataset (1000 samples) representing normal data.
+	2.	Uniform random points (100 samples) representing anomalies.
+	•	Labels are 0 for normal data and 1 for anomalies.
+	•	Data is standardized using StandardScaler for better model performance.
+
+Model Architecture (VAE):
+	•	Encoder: Maps 2D input into a latent space (dimension 2), producing mu (mean) and logvar (log variance).
+	•	Reparameterization: Samples latent vector z using the reparameterization trick.
+	•	Decoder: Reconstructs the input from latent vector z.
+	•	The network consists of linear layers with ReLU activations.
+
+Training:
+	•	The VAE is trained on only the normal data to learn its distribution.
+	•	The loss function combines:
+	•	Reconstruction loss (MSE between input and reconstruction).
+	•	KL divergence (regularizes the latent space).
+	•	Optimizer: Adam with learning rate 0.001.
+	•	Number of epochs: 50.
+
+Anomaly Detection:
+	•	After training, the VAE reconstructs all data points.
+	•	Reconstruction error is calculated for each point.
+	•	Points with error greater than mean + 2*std are classified as anomalies.
+
+Evaluation Metrics:
+	•	Precision, Recall, and F1-score are calculated to measure the performance of anomaly detection.
+
+Results:
+	•	The model effectively identifies anomalies with good precision and recall, demonstrating the ability of VAE to capture normal data patterns and flag outliers.
